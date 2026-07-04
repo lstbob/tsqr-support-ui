@@ -10,5 +10,5 @@ RUN npx ng build
 FROM nginx:alpine AS runtime
 EXPOSE 80
 
-COPY --from=build /app/dist/tsqr-support/browser /usr/share/nginx/html
+COPY --from=build /app/dist/tsqr-support-ui/browser /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf

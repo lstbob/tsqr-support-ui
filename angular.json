@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "tsqr-support": {
+    "tsqr-support-ui": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "tsqr-support:build:production"
+              "buildTarget": "tsqr-support-ui:build:production"
             },
             "development": {
-              "buildTarget": "tsqr-support:build:development"
+              "buildTarget": "tsqr-support-ui:build:development"
             }
           },
           "defaultConfiguration": "development"

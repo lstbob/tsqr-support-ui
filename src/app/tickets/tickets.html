@@ -4,57 +4,47 @@
 <div class="tickets-layout">
   <div class="submit-card">
     <h3>Submit a Ticket</h3>
-    <form>
+    <form (ngSubmit)="submitTicket()">
       <label>
         Subject
-        <input type="text" placeholder="Brief description of the issue" />
+        <input type="text" placeholder="Brief description of the issue" [(ngModel)]="subject" name="subject" />
       </label>
       <label>
         Category
-        <select>
-          <option>Bug Report</option>
-          <option>Feature Request</option>
-          <option>Access Issue</option>
-          <option>General Inquiry</option>
+        <select [(ngModel)]="category" name="category">
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
         </select>
       </label>
       <label>
         Description
-        <textarea rows="5" placeholder="Provide as much detail as possible..."></textarea>
+        <textarea rows="5" placeholder="Provide as much detail as possible..." [(ngModel)]="description" name="description"></textarea>
       </label>
-      <button type="submit">Submit Ticket</button>
+      @if (submitMessage) {
+        <p class="submit-message">{{ submitMessage }}</p>
+      }
+      <button type="submit" [disabled]="submitting">
+        {{ submitting ? 'Submitting...' : 'Submit Ticket' }}
+      </button>
     </form>
   </div>
 
   <div class="recent-card">
     <h3>Recent Tickets</h3>
-    <div class="ticket-item">
-      <div>
-        <strong>Login failure on Member portal</strong>
-        <span class="tag open">Open</span>
+    @if (loading) {
+      <p style="color: #666; padding: 1rem;">Loading...</p>
+    }
+    @for (t of tickets; track t.id) {
+      <div class="ticket-item">
+        <div>
+          <strong>{{ t.subject }}</strong>
+          <span class="tag" [class.open]="t.status === 'Open'" [class.in-progress]="t.status === 'InProgress'" [class.resolved]="t.status === 'Resolved'">
+            {{ t.statusLabel }}
+          </span>
+        </div>
+        <p>{{ t.summary || ('Reported ' + formatDate(t.reportedAt)) }}</p>
       </div>
-      <p>Reported Jun 7 — Assigned to infrastructure team</p>
-    </div>
-    <div class="ticket-item">
-      <div>
-        <strong>Add export to CSV feature</strong>
-        <span class="tag in-progress">In Progress</span>
-      </div>
-      <p>Reported Jun 4 — Estimated completion Jun 14</p>
-    </div>
-    <div class="ticket-item">
-      <div>
-        <strong>Reservation expiry not sending emails</strong>
-        <span class="tag resolved">Resolved</span>
-      </div>
-      <p>Reported Jun 2 — Resolved Jun 3</p>
-    </div>
-    <div class="ticket-item">
-      <div>
-        <strong>Tool image upload fails for large files</strong>
-        <span class="tag resolved">Resolved</span>
-      </div>
-      <p>Reported May 28 — Resolved May 30</p>
-    </div>
+    }
   </div>
 </div>

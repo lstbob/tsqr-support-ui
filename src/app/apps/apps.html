@@ -1,45 +1,16 @@
 <h1>Applications</h1>
 <p class="page-desc">The TSQR Platform consists of the following applications and services.</p>
 
+@if (loading) {
+  <p style="text-align:center; padding: 3rem; color: #666;">Loading...</p>
+}
+
 <div class="app-grid">
-  <div class="app-card">
-    <h3>Tool Library</h3>
-    <p>Browse, search, and manage the tool catalog across all locations.</p>
-    <span class="badge">Active</span>
-  </div>
-  <div class="app-card">
-    <h3>Member Management</h3>
-    <p>Handle registrations, memberships, and verification workflows.</p>
-    <span class="badge">Active</span>
-  </div>
-  <div class="app-card">
-    <h3>Reservations</h3>
-    <p>Manage tool reservations, waitlists, and pickup confirmations.</p>
-    <span class="badge">Active</span>
-  </div>
-  <div class="app-card">
-    <h3>Inventory</h3>
-    <p>Track item conditions, loan history, and current holders.</p>
-    <span class="badge">Active</span>
-  </div>
-  <div class="app-card">
-    <h3>Maintenance</h3>
-    <p>Report issues, track repair progress, and update conditions.</p>
-    <span class="badge">Active</span>
-  </div>
-  <div class="app-card">
-    <h3>Loans</h3>
-    <p>Monitor active loans, due dates, fines, and returns.</p>
-    <span class="badge">Active</span>
-  </div>
-  <div class="app-card">
-    <h3>Support Portal</h3>
-    <p>This support portal — submit tickets and monitor platform health.</p>
-    <span class="badge">Active</span>
-  </div>
-  <div class="app-card">
-    <h3>Admin Dashboard</h3>
-    <p>Platform-wide analytics, user management, and configuration.</p>
-    <span class="badge">Coming Soon</span>
-  </div>
+  @for (app of apps; track app.id) {
+    <div class="app-card">
+      <h3>{{ app.name }}</h3>
+      <p>{{ app.description }}</p>
+      <span class="badge" [class.badge-coming-soon]="app.status === 'Coming Soon'">{{ app.status }}</span>
+    </div>
+  }
 </div>

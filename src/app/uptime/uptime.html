@@ -1,49 +1,20 @@
 <h1>Service Uptime</h1>
 <p class="page-desc">Real-time and historical availability status for all TSQR services.</p>
 
+@if (loading) {
+  <p style="text-align:center; padding: 3rem; color: #666;">Loading...</p>
+}
+
 <div class="status-grid">
-  <div class="status-card up">
-    <span class="indicator"></span>
-    <div>
-      <strong>Tool Library API</strong>
-      <p>Operational — 99.9% uptime (last 30 days)</p>
+  @for (s of services; track s.id) {
+    <div class="status-card" [class.up]="s.state === 'Up'" [class.degraded]="s.state === 'Degraded'" [class.down]="s.state === 'Down'">
+      <span class="indicator"></span>
+      <div>
+        <strong>{{ s.name }}</strong>
+        <p>{{ s.displayLine }}</p>
+      </div>
     </div>
-  </div>
-  <div class="status-card up">
-    <span class="indicator"></span>
-    <div>
-      <strong>Member Service</strong>
-      <p>Operational — 99.8% uptime (last 30 days)</p>
-    </div>
-  </div>
-  <div class="status-card up">
-    <span class="indicator"></span>
-    <div>
-      <strong>Reservation Service</strong>
-      <p>Operational — 99.7% uptime (last 30 days)</p>
-    </div>
-  </div>
-  <div class="status-card up">
-    <span class="indicator"></span>
-    <div>
-      <strong>Inventory Service</strong>
-      <p>Operational — 99.9% uptime (last 30 days)</p>
-    </div>
-  </div>
-  <div class="status-card degraded">
-    <span class="indicator"></span>
-    <div>
-      <strong>Notification Service</strong>
-      <p>Degraded — 95.2% uptime (last 30 days)</p>
-    </div>
-  </div>
-  <div class="status-card up">
-    <span class="indicator"></span>
-    <div>
-      <strong>Postgres Database</strong>
-      <p>Operational — 99.99% uptime (last 30 days)</p>
-    </div>
-  </div>
+  }
 </div>
 
 <h2 style="margin-top: 40px;">Incident History</h2>
@@ -52,8 +23,13 @@
     <tr><th>Date</th><th>Service</th><th>Duration</th><th>Status</th></tr>
   </thead>
   <tbody>
-    <tr><td>2026-06-05</td><td>Notification Service</td><td>2h 14m</td><td class="resolved">Resolved</td></tr>
-    <tr><td>2026-06-01</td><td>Reservation Service</td><td>45m</td><td class="resolved">Resolved</td></tr>
-    <tr><td>2026-05-28</td><td>Member Service</td><td>1h 02m</td><td class="resolved">Resolved</td></tr>
+    @for (i of incidents; track i.id) {
+      <tr>
+        <td>{{ formatDate(i.occurredOn) }}</td>
+        <td>{{ i.serviceName }}</td>
+        <td>{{ i.durationMinutes }}m</td>
+        <td class="resolved">{{ i.statusLabel }}</td>
+      </tr>
+    }
   </tbody>
 </table>
