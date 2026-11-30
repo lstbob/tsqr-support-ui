@@ -46,13 +46,14 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+The end-to-end (e2e) tests use Playwright and playwright-bdd. They run against the full TSQR stack.
 
-```bash
-ng e2e
-```
+1. Start the stack with `tsqr-deploy/e2e/stack-up.sh`.
+2. Export the URL of the support portal that the script prints, for example `export TSQR_SUPPORT_UI_URL=http://localhost:4200`.
+3. Install the browser one time with `npx playwright install chromium`.
+4. Run the tests with `npm run test:e2e`.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The tests sign in as the local admin. To use other credentials, set `TSQR_ADMIN_EMAIL` and `TSQR_ADMIN_PASSWORD`.
 
 ## Additional Resources
 
