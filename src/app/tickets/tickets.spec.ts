@@ -120,9 +120,11 @@ describe('TicketsComponent', () => {
     fixture.componentInstance.subject = 'Printer';
     fixture.componentInstance.description = 'Jammed';
 
+    expect(auth.isSignedIn()).toBeFalse();
+
     fixture.componentInstance.submitTicket();
 
-    httpMock.expectNone(isTicketPost);
+    expect(httpMock.match(isTicketPost).length).toBe(0);
   });
 
   it('A signed-in user sees the ticket form after a valid sign-in', async () => {

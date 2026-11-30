@@ -68,3 +68,18 @@ button:hover { background: #16213e; }
 .open { background: #fff3e0; color: #e65100; }
 .in-progress { background: #e3f2fd; color: #1565c0; }
 .resolved { background: #e8f5e9; color: #2e7d32; }
+
+.sign-in-message { color: #c62828; font-size: 0.85rem; }
+
+.no-account { margin-top: 16px; color: #666; font-size: 0.85rem; }
+.no-account a { color: #1a1a2e; font-weight: 600; }
+
+.sign-out {
+  margin-top: 12px;
+  width: 100%;
+  background: transparent;
+  color: #1a1a2e;
+  border: 1px solid #d0d0d0;
+}
+
+.sign-out:hover { background: #f5f5f5; }
