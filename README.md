@@ -46,13 +46,21 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+The end-to-end (e2e) tests use Playwright and `playwright-bdd` (Gherkin features in `e2e/features`, steps in `e2e/steps`).
+
+1. Start the Docker stack with `support-ui`, the gateway and `tsqr-support`.
+2. Install the browser one time:
 
 ```bash
-ng e2e
+npx playwright install chromium
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+3. Set `TSQR_SUPPORT_UI_URL` to the address of the support UI. The default is `http://localhost:4200`.
+4. Run the tests:
+
+```bash
+npm run test:e2e
+```
 
 ## Additional Resources
 
