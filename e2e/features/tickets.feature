@@ -1,5 +1,5 @@
 Feature: Support tickets
-  A visitor submits a support ticket and sees the recent tickets.
+  A visitor sees the recent tickets. A signed-in user submits a support ticket.
 
   @ui @REQ-5
   Scenario: The tickets page lists recent tickets
@@ -10,7 +10,8 @@ Feature: Support tickets
 
   @ui @REQ-6
   Scenario: The ticket form offers the four categories
-    When the visitor opens the "Tickets" page
+    Given the visitor is on the "Tickets" page
+    And the visitor signs in as the admin
     Then the category list offers "Bug Report"
     And the category list offers "Feature Request"
     And the category list offers "Access Issue"
@@ -19,6 +20,7 @@ Feature: Support tickets
   @ui @REQ-7
   Scenario: A submitted ticket appears in the recent tickets list
     Given the visitor is on the "Tickets" page
+    And the visitor signs in as the admin
     When the visitor enters a unique ticket subject in the field "Subject"
     And the visitor selects "Access Issue" in the field "Category"
     And the visitor enters "The login check of the e2e suite." in the field "Description"
@@ -28,6 +30,7 @@ Feature: Support tickets
   @ui @REQ-8
   Scenario: A submitted ticket shows the success message
     Given the visitor is on the "Tickets" page
+    And the visitor signs in as the admin
     When the visitor enters a unique ticket subject in the field "Subject"
     And the visitor enters "The success message check of the e2e suite." in the field "Description"
     And the visitor presses the button "Submit Ticket"
@@ -36,6 +39,7 @@ Feature: Support tickets
   @ui @REQ-9
   Scenario: The ticket form is cleared after a submission
     Given the visitor is on the "Tickets" page
+    And the visitor signs in as the admin
     When the visitor enters a unique ticket subject in the field "Subject"
     And the visitor enters "The form reset check of the e2e suite." in the field "Description"
     And the visitor presses the button "Submit Ticket"
@@ -46,6 +50,7 @@ Feature: Support tickets
   @ui @REQ-10
   Scenario: An incomplete ticket form shows no message
     Given the visitor is on the "Tickets" page
+    And the visitor signs in as the admin
     When the visitor enters "Subject without a description" in the field "Subject"
     And the visitor presses the button "Submit Ticket"
     Then the page shows no form message
@@ -53,6 +58,7 @@ Feature: Support tickets
   @ui @REQ-11
   Scenario: A rejected ticket submission shows the failure message
     Given the visitor is on the "Tickets" page
+    And the visitor signs in as the admin
     And the API rejects submissions to "/api/tickets"
     When the visitor enters "Rejected ticket" in the field "Subject"
     And the visitor enters "The service answers with an error." in the field "Description"

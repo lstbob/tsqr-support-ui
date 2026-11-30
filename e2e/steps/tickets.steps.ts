@@ -1,5 +1,9 @@
 import { expect } from '@playwright/test';
-import { When, Then } from './fixtures';
+import { Given, When, Then, signInAsAdmin } from './fixtures';
+
+Given('the visitor signs in as the admin', async ({ page }) => {
+  await signInAsAdmin(page);
+});
 
 Then('the recent tickets list shows at least one ticket', async ({ page }) => {
   await expect(page.locator('.ticket-item').first()).toBeVisible();

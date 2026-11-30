@@ -1,18 +1,7 @@
 import { expect, type Page } from '@playwright/test';
-import { createBdd } from 'playwright-bdd';
-
-const { Given, When, Then } = createBdd();
-
-const adminEmail = process.env.TSQR_ADMIN_EMAIL ?? 'admin@townssquare.local';
-const adminPassword = process.env.TSQR_ADMIN_PASSWORD ?? 'ChangeMe!123';
+import { ADMIN_EMAIL, ADMIN_PASSWORD, Given, When, Then, signIn, signInAsAdmin } from './fixtures';
 
 const main = (page: Page) => page.getByRole('main');
-
-async function signIn(page: Page, email: string, password: string): Promise<void> {
-  await main(page).getByLabel('Email').fill(email);
-  await main(page).getByLabel('Password').fill(password);
-  await main(page).getByRole('button', { name: 'Sign in', exact: true }).click();
-}
 
 Given('I am not signed in', async ({ context }) => {
   await context.clearCookies();
@@ -51,12 +40,11 @@ Then('I see the contact form', async ({ page }) => {
 });
 
 Given('I signed in as the admin', async ({ page }) => {
-  await signIn(page, adminEmail, adminPassword);
-  await expect(main(page).getByRole('button', { name: 'Submit Ticket' })).toBeVisible();
+  await signInAsAdmin(page);
 });
 
 When('I sign in as the admin with a wrong password', async ({ page }) => {
-  await signIn(page, adminEmail, `${adminPassword}-wrong`);
+  await signIn(page, ADMIN_EMAIL, `${ADMIN_PASSWORD}-wrong`);
 });
 
 When('I submit a ticket with a new subject', async ({ page }) => {
