@@ -6,10 +6,10 @@
 - REQ-4 (state): While an application has the status "Coming Soon", the Support Portal shall show the badge "Coming Soon" on the card of the application.
 - REQ-5 (event): When a visitor opens the Tickets page, the Support Portal shall list the recent tickets.
 - REQ-6 (ubiquitous): The Support Portal shall offer the categories Bug Report, Feature Request, Access Issue and General Inquiry in the ticket form.
-- REQ-7 (event): When a visitor submits a ticket with a subject and a description, the Support Portal shall show the new ticket in the list of recent tickets.
-- REQ-8 (event): When a visitor submits a ticket with a subject and a description, the Support Portal shall show the message "Ticket submitted successfully!".
+- REQ-7 (event): When a signed-in user submits a ticket with a subject and a description, the Support Portal shall show the new ticket in the list of recent tickets.
+- REQ-8 (event): When a signed-in user submits a ticket with a subject and a description, the Support Portal shall show the message "Ticket submitted successfully!".
 - REQ-9 (event): When a ticket is submitted successfully, the Support Portal shall clear the subject field and the description field of the ticket form.
-- REQ-10 (unwanted): If a visitor submits the ticket form with no description, then the Support Portal shall not show a submission message.
+- REQ-10 (unwanted): If a signed-in user submits the ticket form with no description, then the Support Portal shall not show a submission message.
 - REQ-11 (unwanted): If the service rejects a new ticket, then the Support Portal shall show the message "Failed to submit ticket. Please try again.".
 - REQ-12 (event): When a visitor opens the Uptime page, the Support Portal shall list the name of each monitored service.
 - REQ-13 (event): When a visitor opens the Uptime page, the Support Portal shall show the incident history table with the columns Date, Service, Duration and Status.
