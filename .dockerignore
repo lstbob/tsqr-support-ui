@@ -5,3 +5,8 @@ npm-debug.log
 dist
 *.md
 .env
+e2e
+.features-gen
+playwright-report
+test-results
+playwright.config.ts

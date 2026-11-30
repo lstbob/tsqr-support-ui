@@ -44,6 +44,6 @@ Thumbs.db
 
 # Playwright
 /.features-gen
-/test-results
 /playwright-report
+/test-results
 /blob-report
