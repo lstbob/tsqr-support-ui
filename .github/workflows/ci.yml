@@ -15,6 +15,7 @@ jobs:
     secrets: inherit
     with:
       lint: false
+      test: true
       dockerfile: Dockerfile
       push-image: true
       e2e: true
