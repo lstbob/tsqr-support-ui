@@ -1,0 +1,21 @@
+# Requirements
+
+- REQ-1 (event): When a visitor opens the home page, the Support Portal shall show the heading "TSQR Support Portal" and a card for each of Apps, Uptime, Tickets, About Us and Contact.
+- REQ-2 (event): When a visitor selects a link in the navigation bar, the Support Portal shall open the page that the link names.
+- REQ-3 (event): When a visitor opens the Apps page, the Support Portal shall list each application of the catalogue with its name and description.
+- REQ-4 (state): While an application has the status "Coming Soon", the Support Portal shall show the badge "Coming Soon" on the card of the application.
+- REQ-5 (event): When a visitor opens the Tickets page, the Support Portal shall list the recent tickets.
+- REQ-6 (ubiquitous): The Support Portal shall offer the categories Bug Report, Feature Request, Access Issue and General Inquiry in the ticket form.
+- REQ-7 (event): When a visitor submits a ticket with a subject and a description, the Support Portal shall show the new ticket in the list of recent tickets.
+- REQ-8 (event): When a visitor submits a ticket with a subject and a description, the Support Portal shall show the message "Ticket submitted successfully!".
+- REQ-9 (event): When a ticket is submitted successfully, the Support Portal shall clear the subject field and the description field of the ticket form.
+- REQ-10 (unwanted): If a visitor submits the ticket form with no description, then the Support Portal shall not show a submission message.
+- REQ-11 (unwanted): If the service rejects a new ticket, then the Support Portal shall show the message "Failed to submit ticket. Please try again.".
+- REQ-12 (event): When a visitor opens the Uptime page, the Support Portal shall list the name of each monitored service.
+- REQ-13 (event): When a visitor opens the Uptime page, the Support Portal shall show the incident history table with the columns Date, Service, Duration and Status.
+- REQ-14 (event): When a visitor opens the Contact page, the Support Portal shall show the e-mail, office and hours cards and the support e-mail link.
+- REQ-15 (event): When a visitor sends the contact form with a name, an e-mail address and a message, the Support Portal shall show the message "Message sent!".
+- REQ-16 (unwanted): If a visitor sends the contact form with no message, then the Support Portal shall not show a submission message.
+- REQ-17 (unwanted): If the service rejects a contact message, then the Support Portal shall show the message "Failed to send message. Please try again.".
+- REQ-18 (event): When a visitor opens the About Us page, the Support Portal shall show the sections "Our Mission", "Platform" and "The Team".
+- REQ-19 (event): When a visitor opens the About Us page, the Support Portal shall list each team member with the name and the role.
