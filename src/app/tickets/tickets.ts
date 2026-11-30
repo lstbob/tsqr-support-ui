@@ -1,7 +1,9 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../auth/auth.service';
 
 interface Ticket {
   id: number;
@@ -20,12 +22,13 @@ interface Ticket {
 
 @Component({
   selector: 'app-tickets',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './tickets.html',
   styleUrl: './tickets.css'
 })
 export class TicketsComponent implements OnInit {
   private http = inject(HttpClient);
+  protected auth = inject(AuthService);
 
   tickets: Ticket[] = [];
   loading = true;
@@ -35,6 +38,11 @@ export class TicketsComponent implements OnInit {
   description = '';
   submitting = false;
   submitMessage = '';
+
+  email = '';
+  password = '';
+  signingIn = false;
+  signInMessage = '';
 
   categories = ['Bug Report', 'Feature Request', 'Access Issue', 'General Inquiry'];
 
@@ -50,7 +58,32 @@ export class TicketsComponent implements OnInit {
     });
   }
 
+  signIn(): void {
+    if (!this.email || !this.password) return;
+    this.signingIn = true;
+    this.signInMessage = '';
+
+    this.auth.signIn(this.email, this.password).subscribe({
+      next: () => {
+        this.signingIn = false;
+        this.password = '';
+        this.submitMessage = '';
+      },
+      error: () => {
+        this.signingIn = false;
+        this.password = '';
+        this.signInMessage = 'Sign-in failed. Check your email and password.';
+      }
+    });
+  }
+
+  signOut(): void {
+    this.auth.signOut();
+    this.submitMessage = '';
+  }
+
   submitTicket(): void {
+    if (!this.auth.isSignedIn()) return;
     if (!this.subject || !this.description) return;
     this.submitting = true;
     this.submitMessage = '';
@@ -71,8 +104,13 @@ export class TicketsComponent implements OnInit {
         this.description = '';
         this.loadTickets();
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
         this.submitting = false;
+        if (err.status === 401) {
+          this.auth.signOut();
+          this.signInMessage = 'Your session ended. Please sign in again.';
+          return;
+        }
         this.submitMessage = 'Failed to submit ticket. Please try again.';
       }
     });
