@@ -3,31 +3,53 @@
 
 <div class="tickets-layout">
   <div class="submit-card">
-    <h3>Submit a Ticket</h3>
-    <form (ngSubmit)="submitTicket()">
-      <label>
-        Subject
-        <input type="text" placeholder="Brief description of the issue" [(ngModel)]="subject" name="subject" />
-      </label>
-      <label>
-        Category
-        <select [(ngModel)]="category" name="category">
-          @for (cat of categories; track cat) {
-            <option [value]="cat">{{ cat }}</option>
-          }
-        </select>
-      </label>
-      <label>
-        Description
-        <textarea rows="5" placeholder="Provide as much detail as possible..." [(ngModel)]="description" name="description"></textarea>
-      </label>
-      @if (submitMessage) {
-        <p class="submit-message">{{ submitMessage }}</p>
-      }
-      <button type="submit" [disabled]="submitting">
-        {{ submitting ? 'Submitting...' : 'Submit Ticket' }}
-      </button>
-    </form>
+    @if (auth.isSignedIn()) {
+      <h3>Submit a Ticket</h3>
+      <form (ngSubmit)="submitTicket()">
+        <label>
+          Subject
+          <input type="text" placeholder="Brief description of the issue" [(ngModel)]="subject" name="subject" />
+        </label>
+        <label>
+          Category
+          <select [(ngModel)]="category" name="category">
+            @for (cat of categories; track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Description
+          <textarea rows="5" placeholder="Provide as much detail as possible..." [(ngModel)]="description" name="description"></textarea>
+        </label>
+        @if (submitMessage) {
+          <p class="submit-message">{{ submitMessage }}</p>
+        }
+        <button type="submit" [disabled]="submitting">
+          {{ submitting ? 'Submitting...' : 'Submit Ticket' }}
+        </button>
+      </form>
+      <button type="button" class="sign-out" (click)="signOut()">Sign out</button>
+    } @else {
+      <h3>Sign in to submit a ticket</h3>
+      <form class="sign-in-form" (ngSubmit)="signIn()">
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="username" [(ngModel)]="email" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" autocomplete="current-password" [(ngModel)]="password" />
+        </label>
+        @if (signInMessage) {
+          <p class="sign-in-message" role="alert">{{ signInMessage }}</p>
+        }
+        <button type="submit" [disabled]="signingIn">
+          {{ signingIn ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </form>
+      <p class="no-account">No account? <a routerLink="/contact">Send us a message</a> instead.</p>
+    }
   </div>
 
   <div class="recent-card">

@@ -46,21 +46,14 @@ ng test
 
 ## Running end-to-end tests
 
-The end-to-end (e2e) tests use Playwright and `playwright-bdd` (Gherkin features in `e2e/features`, steps in `e2e/steps`).
+The end-to-end (e2e) tests use Playwright and `playwright-bdd` (Gherkin features in `e2e/features`, steps in `e2e/steps`). They run against the full TSQR stack.
 
-1. Start the Docker stack with `support-ui`, the gateway and `tsqr-support`.
-2. Install the browser one time:
+1. Start the stack with `tsqr-deploy/e2e/stack-up.sh`.
+2. Export the values that the script prints: `TSQR_SUPPORT_UI_URL`, `TSQR_ADMIN_EMAIL` and `TSQR_ADMIN_PASSWORD`. The default URL is `http://localhost:4200`.
+3. Install the browser one time with `npx playwright install chromium`.
+4. Run the tests with `npm run test:e2e`.
 
-```bash
-npx playwright install chromium
-```
-
-3. Set `TSQR_SUPPORT_UI_URL` to the address of the support UI. The default is `http://localhost:4200`.
-4. Run the tests:
-
-```bash
-npm run test:e2e
-```
+The tests sign in as the admin on the ticket page. They sign in one time for each run and use the session again, because Autheo allows 5 logins per minute.
 
 ## Additional Resources
 
