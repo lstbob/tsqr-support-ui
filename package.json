@@ -47,5 +47,8 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "playwright-bdd": "^9.2.1",
     "typescript": "~5.9.2"
+  },
+  "overrides": {
+    "tar": "^8.1.3"
   }
 }
