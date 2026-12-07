@@ -68,6 +68,7 @@ export class TicketsComponent implements OnInit {
         this.signingIn = false;
         this.password = '';
         this.submitMessage = '';
+        this.loadTickets();
       },
       error: () => {
         this.signingIn = false;
@@ -80,6 +81,7 @@ export class TicketsComponent implements OnInit {
   signOut(): void {
     this.auth.signOut();
     this.submitMessage = '';
+    this.tickets = [];
   }
 
   submitTicket(): void {
@@ -108,6 +110,7 @@ export class TicketsComponent implements OnInit {
         this.submitting = false;
         if (err.status === 401) {
           this.auth.signOut();
+          this.tickets = [];
           this.signInMessage = 'Your session ended. Please sign in again.';
           return;
         }

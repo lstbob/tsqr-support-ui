@@ -1,9 +1,10 @@
 Feature: Support tickets
-  A visitor sees the recent tickets. A signed-in user submits a support ticket.
+  A signed-in user sees the recent tickets of the community and submits a support ticket.
 
   @ui @REQ-5
   Scenario: The tickets page lists recent tickets
-    When the visitor opens the "Tickets" page
+    Given the visitor is on the "Tickets" page
+    And the visitor signs in as the admin
     Then the page heading is "Support Tickets"
     And the page shows the text "Recent Tickets"
     And the recent tickets list shows at least one ticket

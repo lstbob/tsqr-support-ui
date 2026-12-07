@@ -23,6 +23,15 @@
   @if (submitMessage) {
     <p class="submit-message">{{ submitMessage }}</p>
   }
+  <label>
+    Community
+    <select [(ngModel)]="communityId" name="communityId">
+      <option [ngValue]="null" disabled>Select your community</option>
+      @for (community of communities; track community.id) {
+        <option [ngValue]="community.id">{{ community.name }}</option>
+      }
+    </select>
+  </label>
   <div class="form-row">
     <label>
       Name
