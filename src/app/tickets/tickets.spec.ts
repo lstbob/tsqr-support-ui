@@ -137,6 +137,29 @@ describe('TicketsComponent', () => {
     expect(signInForm().password).toBeNull();
   });
 
+  it('A valid sign-in loads the recent tickets with the access token', async () => {
+    await signInThroughForm('admin@townssquare.local', 'ChangeMe!123', 'ok');
+
+    const reload = httpMock.expectOne((r) => r.method === 'GET' && r.url === '/api/tickets?recent=true');
+    expect(reload.request.headers.get('Authorization')).toBe('Bearer token-123');
+    reload.flush([{ id: 1, subject: 'Printer', category: 'Bug Report', status: 'Open', reportedAt: '2026-12-07' }]);
+    await render();
+
+    expect(el.querySelectorAll('.ticket-item').length).toBe(1);
+  });
+
+  it('A sign-out clears the recent tickets', async () => {
+    await signInThroughForm('admin@townssquare.local', 'ChangeMe!123', 'ok');
+    httpMock.expectOne((r) => r.method === 'GET' && r.url === '/api/tickets?recent=true')
+      .flush([{ id: 1, subject: 'Printer', category: 'Bug Report', status: 'Open', reportedAt: '2026-12-07' }]);
+    await render();
+
+    fixture.componentInstance.signOut();
+    await render();
+
+    expect(el.querySelectorAll('.ticket-item').length).toBe(0);
+  });
+
   it('The ticket submission carries the access token', async () => {
     await signInThroughForm('admin@townssquare.local', 'ChangeMe!123', 'ok');
 

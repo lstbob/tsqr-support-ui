@@ -10,8 +10,10 @@ Feature: Service uptime
     And the page shows the service "Postgres Database"
 
   @ui @REQ-13
-  Scenario: The uptime page shows the incident history table
-    When the visitor opens the "Uptime" page
+  Scenario: The uptime page shows the incident history table to a signed-in user
+    Given the visitor is on the "Tickets" page
+    And the visitor signs in as the admin
+    When the visitor selects "Uptime" in the navigation bar
     Then the page shows the section "Incident History"
     And the incident table has the column "Date"
     And the incident table has the column "Service"
