@@ -13,7 +13,8 @@ EXPOSE 80
 COPY --from=build /app/dist/tsqr-support-ui/browser /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-RUN chown -R nginx:nginx /var/cache/nginx /etc/nginx/conf.d \
+RUN apk upgrade --no-cache \
+    && chown -R nginx:nginx /var/cache/nginx /etc/nginx/conf.d \
     && chown nginx:nginx /run
 
 USER nginx
