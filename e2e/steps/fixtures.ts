@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type APIResponse, type Page } from '@playwright/test';
 import { test as base, createBdd } from 'playwright-bdd';
 
 export const ADMIN_EMAIL = process.env['TSQR_ADMIN_EMAIL'] ?? 'admin@townssquare.local';
@@ -6,9 +6,22 @@ export const ADMIN_PASSWORD = process.env['TSQR_ADMIN_PASSWORD'] ?? 'ChangeMe!12
 
 const LOGIN_URL = '**/api/auth/login';
 
-export const test = base.extend<{ ticket: { subject: string } }>({
+export class Reply {
+  current: APIResponse | null = null;
+
+  valuesOf(name: string): string[] {
+    return (this.current?.headersArray() ?? [])
+      .filter((header) => header.name.toLowerCase() === name.toLowerCase())
+      .map((header) => header.value);
+  }
+}
+
+export const test = base.extend<{ ticket: { subject: string }; reply: Reply }>({
   ticket: async ({}, use) => {
     await use({ subject: '' });
+  },
+  reply: async ({}, use) => {
+    await use(new Reply());
   },
 });
 
